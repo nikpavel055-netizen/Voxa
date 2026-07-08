@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxa — голос в текст на Mac</title>
+<meta name="description" content="Зажми клавишу, скажи — Voxa вставит текст туда, где курсор. Офлайн, с пунктуацией, бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0e;
+    --card:#111117;
+    --card-2:#15151d;
+    --line:rgba(255,255,255,.07);
+    --txt:#f4f4f8;
+    --muted:#8b8b9b;
+    --dim:#55555f;
+    --violet:#6d5efc;
+    --violet-2:#9b8bff;
+    --r:26px;
+    --sans:'Golos Text',-apple-system,sans-serif;
+    --disp:'Unbounded',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--txt);font-family:var(--sans);
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--violet);color:#fff}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ── header ── */
+  header{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-size:17px;font-weight:500;letter-spacing:.01em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--violet),#5647e0);display:grid;place-items:center;box-shadow:0 6px 20px -4px rgba(109,94,252,.5)}
+  .logo-mark svg{width:18px;height:18px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;background:var(--txt);color:#0a0a0e;
+    font-family:var(--sans);font-weight:600;font-size:15px;text-decoration:none;
+    padding:12px 22px;border-radius:100px;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(244,244,248,.35)}
+  .btn svg{width:16px;height:16px}
+  .btn.violet{background:var(--violet);color:#fff}
+  .btn.violet:hover{box-shadow:0 14px 34px -8px rgba(109,94,252,.55)}
+  .btn.big{padding:17px 34px;font-size:17px}
+
+  /* ── hero ── */
+  .hero{padding:72px 0 56px;position:relative}
+  h1{
+    font-family:var(--disp);font-weight:600;font-size:clamp(42px,7.2vw,84px);
+    line-height:1.04;letter-spacing:-.015em;max-width:11ch;
+  }
+  h1 .v{color:var(--violet-2)}
+  .hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:34ch;margin:26px 0 36px}
+  .hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+
+  /* ── bento ── */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:26px 0 10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:30px;position:relative;overflow:hidden;min-height:230px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .card h3{font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:-.01em}
+  .card small{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:6px;display:block}
+  .tag{
+    position:absolute;top:22px;left:26px;font-family:var(--mono);font-size:11px;
+    color:var(--dim);letter-spacing:.14em;text-transform:uppercase;
+  }
+  .c-wave{grid-column:span 7}
+  .c-key{grid-column:span 5}
+  .c-punct{grid-column:span 5}
+  .c-en{grid-column:span 7}
+
+  /* волна-пилюля (как в приложении) */
+  .pill{
+    align-self:center;margin:auto 0 26px;background:#0c0c12;border:1px solid rgba(255,255,255,.09);
+    border-radius:100px;padding:16px 26px;display:flex;align-items:center;gap:16px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 6px rgba(109,94,252,.05);
+  }
+  .rec-dot{font-size:15px;animation:breathe 2.4s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.4}}
+  .bars{display:flex;align-items:center;gap:4px;height:30px}
+  .bars i{width:4.5px;border-radius:3px;background:var(--violet-2);animation:eq 1.15s ease-in-out infinite}
+  @keyframes eq{0%,100%{height:22%}50%{height:var(--h)}}
+  .glow{position:absolute;inset:auto -20% -55% -20%;height:75%;background:radial-gradient(ellipse at center,rgba(109,94,252,.22),transparent 65%);pointer-events:none}
+
+  /* клавиша */
+  .keycap{
+    align-self:center;margin:auto 0 24px;width:120px;height:120px;border-radius:26px;
+    background:linear-gradient(175deg,#1d1d26,#101016);border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 18px 34px -12px rgba(0,0,0,.8),inset 0 1.5px 0 rgba(255,255,255,.1),inset 0 -10px 18px rgba(0,0,0,.45);
+    display:grid;place-items:center;font-size:44px;color:var(--violet-2);
+    animation:press 3.4s ease-in-out infinite;
+  }
+  @keyframes press{0%,18%,100%{transform:translateY(0)}8%{transform:translateY(5px) scale(.98)}}
+  .keycap span{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:-6px;display:block;text-align:center}
+
+  /* пунктуация: до/после */
+  .pair{align-self:stretch;margin:auto 0 22px;display:flex;flex-direction:column;gap:9px;font-size:15px}
+  .pair .row{background:#0c0c12;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:11px 15px;display:flex;gap:10px;align-items:center}
+  .pair .row.bad{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,77,109,.6)}
+  .pair .row.good{color:var(--txt);border-color:rgba(109,94,252,.35)}
+  .pair .row .m{font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  /* ── установка ── */
+  .install{padding:80px 0 40px}
+  .install h2{font-family:var(--disp);font-weight:500;font-size:clamp(24px,3.6vw,38px);letter-spacing:-.01em;margin-bottom:38px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--violet-2);letter-spacing:.12em}
+  .step h4{font-size:17px;font-weight:600;margin:10px 0 6px}
+  .step p{color:var(--muted);font-size:14.5px}
+  .step kbd{font-family:var(--mono);font-size:12.5px;background:#0c0c12;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+  .gatekeeper{
+    margin-top:14px;background:rgba(109,94,252,.07);border:1px solid rgba(109,94,252,.25);
+    border-radius:20px;padding:22px 26px;font-size:14.5px;color:var(--muted);line-height:1.65;
+  }
+  .gatekeeper b{color:var(--txt);font-weight:600}
+
+  /* ── низ ── */
+  .final{padding:90px 0 60px;text-align:center}
+  .final h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,5vw,54px);letter-spacing:-.015em;margin-bottom:34px}
+  footer{padding:34px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+
+  @media(max-width:900px){
+    .c-wave,.c-key,.c-punct,.c-en{grid-column:span 12}
+    .card{min-height:210px}
+    .steps{grid-template-columns:1fr}
+    .hero{padding-top:40px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </div>
+      voxa
+    </div>
+    <a class="btn" href="https://github.com/nikpavel055-netizen/Voxa/releases/latest/download/Voxa.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Скачать
+    </a>
+  </header>
+
+  <section class="hero">
+    <h1>Голос&nbsp;→ <span class="v">текст.</span><br>Где угодно.</h1>
+    <p>Зажми клавишу и говори. Voxa расшифрует речь и впишет текст туда, где курсор, — грамотно на все сто.</p>
+    <div class="hero-cta">
+      <a class="btn violet big" href="https://github.com/nikpavel055-netizen/Voxa/releases/latest/download/Voxa.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Скачать для Mac
+      </a>
+      <span class="meta">macOS · Apple Silicon · бесплатно</span>
+    </div>
+  </section>
+
+  <section class="bento">
+
+    <div class="card c-wave">
+      <span class="tag">rec</span>
+      <div class="glow"></div>
+      <div class="pill">
+        <span class="rec-dot">🎙</span>
+        <div class="bars">
+          <i style="--h:45%;animation-delay:0s"></i><i style="--h:80%;animation-delay:.12s"></i><i style="--h:55%;animation-delay:.24s"></i><i style="--h:95%;animation-delay:.06s"></i><i style="--h:65%;animation-delay:.3s"></i><i style="--h:88%;animation-delay:.18s"></i><i style="--h:50%;animation-delay:.36s"></i><i style="--h:75%;animation-delay:.09s"></i><i style="--h:92%;animation-delay:.27s"></i><i style="--h:58%;animation-delay:.15s"></i><i style="--h:83%;animation-delay:.33s"></i><i style="--h:47%;animation-delay:.21s"></i><i style="--h:70%;animation-delay:.03s"></i><i style="--h:90%;animation-delay:.39s"></i><i style="--h:52%;animation-delay:.11s"></i><i style="--h:78%;animation-delay:.29s"></i>
+        </div>
+      </div>
+      <h3>Слушает, пока держишь клавишу</h3>
+    </div>
+
+    <div class="card c-key">
+      <span class="tag">hotkey</span>
+      <div class="keycap">⌥<span>option</span></div>
+      <h3>Одна клавиша</h3>
+      <small>Зажал — сказал — отпустил.</small>
+    </div>
+
+    <div class="card c-punct">
+      <span class="tag">ai</span>
+      <div class="pair">
+        <div class="row bad"><span class="m">до</span> привет как дела я закончил проект</div>
+        <div class="row good"><span class="m">после</span> Привет! Как дела? Я закончил проект.</div>
+      </div>
+      <h3>Грамотность — 100%</h3>
+      <small>Запятые, точки, заглавные — всё на месте.</small>
+    </div>
+
+    <div class="card c-en">
+      <span class="tag">ru → en</span>
+      <div class="pair">
+        <div class="row"><span class="m">🇷🇺</span> короче, я сегодня не приду, дела навалились</div>
+        <div class="row good"><span class="m">🇬🇧</span> Look, I'm not gonna make it today — stuff piled up.</div>
+      </div>
+      <h3>Скажи по-русски — вставит на английском</h3>
+      <small>Как пишут носители, а не переводчик.</small>
+    </div>
+
+  </section>
+
+  <section class="install" id="install">
+    <h2>Три шага — и работает</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h4>Скачай и перетащи</h4>
+        <p>Распакуй архив и перетащи Voxa в папку «Программы».</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h4>Разреши доступы</h4>
+        <p>Мак спросит про микрофон и клавиатуру — Voxa покажет, где нажать.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h4>Зажми <kbd>⌥ option</kbd></h4>
+        <p>Скажи что-нибудь и отпусти. Всё.</p>
+      </div>
+    </div>
+    <div class="gatekeeper">
+      <b>Мак заворчит при первом открытии</b> — так он встречает всё, что не из App Store.
+      Зайди в <b>Системные настройки → Конфиденциальность и безопасность</b> и нажми <b>«Открыть всё равно»</b>. Один раз — и забыл.
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Перестань печатать.<br>Начни говорить.</h2>
+    <a class="btn violet big" href="https://github.com/nikpavel055-netizen/Voxa/releases/latest/download/Voxa.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Скачать Voxa
+    </a>
+  </section>
+
+  <footer>
+    <span>© 2026 Voxa</span>
+    <span>Сделано на Mac, для Mac</span>
+  </footer>
+</div>
+
+<script>
+  // уважение reduced motion
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.bars i,.keycap,.rec-dot').forEach(n=>n.style.animation='none');
+  }
+</script>
+</body>
+</html>
