@@ -1,0 +1,53 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'win/**'
+      - '.github/workflows/windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r win/requirements-win.txt pyinstaller
+
+      - name: Build Voxa.exe
+        run: >
+          pyinstaller --noconfirm --clean --windowed --name Voxa
+          --collect-all faster_whisper
+          --collect-all ctranslate2
+          --collect-all onnxruntime
+          --collect-all av
+          --collect-submodules pynput
+          win/voxa_win.py
+
+      - name: Zip build
+        run: Compress-Archive -Path dist/Voxa/* -DestinationPath Voxa-Windows.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Voxa-Windows
+          path: Voxa-Windows.zip
+
+      - name: Publish to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-beta
+          name: Voxa для Windows (beta)
+          body: Автосборка Windows-версии. Бета — требуется тест на живом Windows.
+          files: Voxa-Windows.zip
