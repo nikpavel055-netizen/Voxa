@@ -49,6 +49,9 @@
   .btn.violet{background:var(--violet);color:#fff}
   .btn.violet:hover{box-shadow:0 14px 34px -8px rgba(109,94,252,.55)}
   .btn.big{padding:17px 34px;font-size:17px}
+  .btn.winbtn{background:transparent;color:var(--txt);border:1px solid var(--line-2,rgba(255,255,255,.18));padding:15px 22px}
+  .btn.winbtn:hover{background:rgba(255,255,255,.05);border-color:var(--violet-2);box-shadow:none;transform:translateY(-2px)}
+  .btn.winbtn .beta{font-family:var(--mono);font-size:10px;color:var(--violet-2);border:1px solid rgba(155,139,255,.4);border-radius:6px;padding:1px 6px;letter-spacing:.05em}
 
   /* ── hero ── */
   .hero{padding:72px 0 56px;position:relative}
@@ -243,8 +246,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             Скачать для Mac
           </a>
-          <span class="meta">macOS · Apple Silicon · бесплатно</span>
+          <a class="btn winbtn" href="https://github.com/nikpavel055-netizen/Voxa/releases/download/windows-beta/Voxa-Windows.zip">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.4v7.1H3zM11 4.2 21 3v8.5H11zM3 12.5h7v7.1L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg>
+            Windows <span class="beta">бета</span>
+          </a>
         </div>
+        <div class="meta" style="margin-top:14px">macOS Apple Silicon · Windows · бесплатно</div>
       </div>
 
       <div class="stage">
