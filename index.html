@@ -61,6 +61,83 @@
   .hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
   .meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.02em}
 
+  /* ═══ WOW-HERO ═══ */
+  .hero{padding:40px 0 34px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;min-height:540px}
+  .hero-copy{position:relative;z-index:3}
+  h1 .v{
+    background:linear-gradient(92deg,#9b8bff,#6d5efc 45%,#b9abff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:220% auto;animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:220% center}}
+
+  /* аврора на фоне hero */
+  .aurora{position:absolute;inset:-30% -15% auto -15%;height:960px;z-index:0;
+          pointer-events:none;filter:blur(70px);opacity:.85}
+  .aurora b{position:absolute;border-radius:50%;mix-blend-mode:screen}
+  .aurora .b1{width:540px;height:540px;left:4%;top:-6%;background:radial-gradient(circle,#6d5efc,transparent 62%);animation:drift1 18s ease-in-out infinite}
+  .aurora .b2{width:480px;height:480px;right:2%;top:4%;background:radial-gradient(circle,#9a5cff,transparent 62%);animation:drift2 22s ease-in-out infinite}
+  .aurora .b3{width:430px;height:430px;left:46%;top:30%;background:radial-gradient(circle,#4b7bff,transparent 62%);animation:drift3 26s ease-in-out infinite}
+  @keyframes drift1{50%{transform:translate(70px,44px) scale(1.15)}}
+  @keyframes drift2{50%{transform:translate(-56px,64px) scale(1.12)}}
+  @keyframes drift3{50%{transform:translate(34px,-46px) scale(1.22)}}
+
+  /* сцена справа */
+  .stage{position:relative;height:540px}
+  .parallax{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+
+  /* орб-микрофон с волнами */
+  .orb{position:absolute;left:50%;top:47%;width:158px;height:158px;margin:-79px 0 0 -79px;
+       border-radius:50%;display:grid;place-items:center;color:#fff;z-index:4;
+       background:radial-gradient(circle at 34% 28%,#a99bff,#5a48e6 72%);
+       box-shadow:0 34px 90px -12px rgba(109,94,252,.75),inset 0 5px 14px rgba(255,255,255,.4),inset 0 -12px 22px rgba(40,20,120,.5);
+       animation:orbFloat 6s ease-in-out infinite}
+  .orb svg{width:60px;height:60px;filter:drop-shadow(0 4px 8px rgba(30,10,80,.4))}
+  @keyframes orbFloat{50%{transform:translateY(-15px)}}
+  .ring{position:absolute;left:50%;top:47%;width:158px;height:158px;margin:-79px 0 0 -79px;
+        border-radius:50%;border:1.5px solid rgba(155,139,255,.55);z-index:3;
+        animation:ripple 3.2s ease-out infinite}
+  .ring.r2{animation-delay:1.06s}.ring.r3{animation-delay:2.13s}
+  @keyframes ripple{0%{transform:scale(.66);opacity:.7}100%{transform:scale(2.35);opacity:0}}
+
+  /* пилюля с волной поверх сцены */
+  .stage .pill{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;z-index:6;
+               background:rgba(12,12,20,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+  /* окно чата, куда печатается текст */
+  .chat{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:340px;z-index:6;
+        background:rgba(18,18,27,.85);border:1px solid var(--line-2,rgba(255,255,255,.12));
+        border-radius:22px;padding:15px 15px 17px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        box-shadow:0 44px 90px -34px rgba(0,0,0,.92)}
+  .chat .bar{display:flex;gap:6px;margin-bottom:13px;padding-left:2px}
+  .chat .bar i{width:10px;height:10px;border-radius:50%;background:#2b2b36}
+  .chat .bar i:first-child{background:#ff5f57}.chat .bar i:nth-child(2){background:#febc2e}.chat .bar i:nth-child(3){background:#28c840}
+  .bubble{background:linear-gradient(135deg,var(--violet),#5647e0);color:#fff;padding:11px 15px;
+          border-radius:18px 18px 5px 18px;font-size:15px;line-height:1.42;max-width:90%;
+          margin-left:auto;min-height:22px;box-shadow:0 8px 20px -8px rgba(109,94,252,.6)}
+  .bubble.typing::after{content:"▍";opacity:.85;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* парящие чипы приложений */
+  .chip{position:absolute;display:flex;align-items:center;gap:7px;z-index:5;
+        background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:100px;
+        padding:8px 15px;font-size:13px;color:var(--txt);white-space:nowrap;
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px -16px rgba(0,0,0,.8)}
+  .chip svg{width:15px;height:15px;opacity:.85}
+  .chip.c1{left:-6%;top:12%;animation:floaty 7s ease-in-out infinite}
+  .chip.c2{right:-8%;top:38%;animation:floaty 8.4s ease-in-out infinite reverse}
+  .chip.c3{left:1%;bottom:19%;animation:floaty 9s ease-in-out infinite}
+  @keyframes floaty{50%{transform:translateY(-13px)}}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:8px;min-height:0}
+    .stage{height:430px;margin-top:10px}
+    .chat{width:300px}
+    .chip.c1{left:0;top:8%}.chip.c2{right:0;top:36%}.chip.c3{left:2%;bottom:14%}
+    .aurora{height:760px}
+  }
+
   /* ── bento ── */
   .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:26px 0 10px}
   .card{
@@ -155,14 +232,59 @@
   </header>
 
   <section class="hero">
-    <h1>Голос&nbsp;→ <span class="v">текст.</span><br>Где угодно.</h1>
-    <p>Зажми клавишу и говори. Voxa расшифрует речь и впишет текст туда, где курсор, — грамотно на все сто.</p>
-    <div class="hero-cta">
-      <a class="btn violet big" href="https://github.com/nikpavel055-netizen/Voxa/releases/latest/download/Voxa.zip" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        Скачать для Mac
-      </a>
-      <span class="meta">macOS · Apple Silicon · бесплатно</span>
+    <div class="aurora"><b class="b1"></b><b class="b2"></b><b class="b3"></b></div>
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+        <h1>Голос&nbsp;→ <span class="v">текст.</span><br>Где угодно.</h1>
+        <p>Зажми клавишу и говори. Voxa расшифрует речь и впишет текст туда, где курсор, — грамотно на все сто.</p>
+        <div class="hero-cta">
+          <a class="btn violet big" href="https://github.com/nikpavel055-netizen/Voxa/releases/latest/download/Voxa.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Скачать для Mac
+          </a>
+          <span class="meta">macOS · Apple Silicon · бесплатно</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <!-- парящие чипы приложений -->
+        <div class="chip c1 parallax" data-depth="26">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4aa8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l6 2M21 5l-3 14-7-5M21 5 8.5 16.5"/></svg>
+          Telegram
+        </div>
+        <div class="chip c2 parallax" data-depth="40">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          Заметки
+        </div>
+        <div class="chip c3 parallax" data-depth="32">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7ee787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Почта
+        </div>
+
+        <!-- звуковые волны + орб-микрофон -->
+        <div class="ring parallax" data-depth="10"></div>
+        <div class="ring r2 parallax" data-depth="10"></div>
+        <div class="ring r3 parallax" data-depth="10"></div>
+        <div class="orb parallax" data-depth="16">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </div>
+
+        <!-- пилюля с живой волной -->
+        <div class="pill parallax" data-depth="22">
+          <span class="rec-dot">🔴</span>
+          <div class="bars">
+            <i style="--h:45%;animation-delay:0s"></i><i style="--h:80%;animation-delay:.12s"></i><i style="--h:55%;animation-delay:.24s"></i><i style="--h:95%;animation-delay:.06s"></i><i style="--h:65%;animation-delay:.3s"></i><i style="--h:88%;animation-delay:.18s"></i><i style="--h:50%;animation-delay:.36s"></i><i style="--h:75%;animation-delay:.09s"></i><i style="--h:92%;animation-delay:.27s"></i><i style="--h:58%;animation-delay:.15s"></i><i style="--h:83%;animation-delay:.33s"></i><i style="--h:47%;animation-delay:.21s"></i>
+          </div>
+        </div>
+
+        <!-- окно чата, куда печатается текст -->
+        <div class="chat parallax" data-depth="34">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="bubble typing" id="heroType"></div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -249,9 +371,59 @@
 </div>
 
 <script>
-  // уважение reduced motion
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('.bars i,.keycap,.rec-dot').forEach(n=>n.style.animation='none');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── текст печатается сам в окне чата (мини-ролик) ──
+  const phrases = [
+    "Созвон перенесём на пятницу, в 15:00 удобно?",
+    "Скинь, пожалуйста, договор до вечера.",
+    "Готово, всё загрузил. Проверяй!",
+    "Я за. Погнали делать 🚀",
+  ];
+  const el = document.getElementById('heroType');
+  if(el){
+    if(reduce){ el.textContent = phrases[0]; el.classList.remove('typing'); }
+    else{
+      let pi=0, ci=0, del=false;
+      (function tick(){
+        const t = phrases[pi];
+        if(!del){
+          ci++; el.textContent = t.slice(0,ci);
+          if(ci===t.length){ del=true; return setTimeout(tick,2400); }
+          return setTimeout(tick, 42 + Math.random()*46);
+        }
+        ci -= 4;
+        if(ci<=0){ ci=0; del=false; pi=(pi+1)%phrases.length; el.textContent=''; return setTimeout(tick,480); }
+        el.textContent = t.slice(0,ci);
+        setTimeout(tick,16);
+      })();
+    }
+  }
+
+  // ── параллакс сцены от движения мыши ──
+  if(!reduce){
+    const stage = document.querySelector('.stage');
+    const layers = [...document.querySelectorAll('.parallax')];
+    let tx=0, ty=0, cx=0, cy=0;
+    stage && stage.addEventListener('pointermove', e=>{
+      const r = stage.getBoundingClientRect();
+      tx = (e.clientX - r.left - r.width/2) / r.width;
+      ty = (e.clientY - r.top - r.height/2) / r.height;
+    });
+    stage && stage.addEventListener('pointerleave', ()=>{ tx=0; ty=0; });
+    (function loop(){
+      cx += (tx-cx)*0.08; cy += (ty-cy)*0.08;
+      for(const l of layers){
+        const d = +l.dataset.depth || 20;
+        l.style.transform = `translate(${cx*d}px, ${cy*d}px)`;
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  if(reduce){
+    document.querySelectorAll('.bars i,.keycap,.rec-dot,.orb,.ring,.chip,.aurora b,.hero h1 .v')
+      .forEach(n=>n.style.animation='none');
   }
 </script>
 </body>
